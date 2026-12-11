@@ -7,15 +7,17 @@ import os
 
 SENTENCE = (
     "Your session has expired. Your cart survived, your login did not, and "
-    "the password you just typed was correct three minutes ago — please log "
-    "in again."
+    "the password you typed was correct three minutes ago — log in again "
+    "and start over."
 )
 
 
 def main():
+    sentence = " ".join(SENTENCE.split())
+    assert "\n" not in sentence
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(SENTENCE)
+        f.write(sentence)
 
 
 if __name__ == "__main__":
